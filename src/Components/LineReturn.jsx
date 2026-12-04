@@ -306,7 +306,7 @@ import "../CSS/LineOut.css";
 
 // PDF Libraries
 import jsPDF from "jspdf";
-import "jspdf-autotable";
+import autoTable from "jspdf-autotable";
 
 function WorkOrderHistory() {
   const [list, setList] = useState([]);
@@ -401,7 +401,7 @@ function WorkOrderHistory() {
       tableRows.push(row);
     });
 
-    doc.autoTable({
+    autoTable(doc, {
       head: [tableColumn],
       body: tableRows,
       startY: 28,
