@@ -1,0 +1,312 @@
+/* ══════════════════════════════════════════════════════
+   DELIVERY CHALLAN TEMPLATE — Professional A4
+   ══════════════════════════════════════════════════════ */
+
+/* ── Reset ── */
+.dc-page *,
+.dc-page *::before,
+.dc-page *::after {
+  box-sizing: border-box;
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+.dc-page h1,.dc-page h2,.dc-page h3,.dc-page h4,.dc-page p,.dc-page span {
+  margin: 0;
+  padding: 0;
+}
+
+/* ── A4 page container ── */
+.dc-page {
+  position: relative;
+  width: 794px;
+  height: auto;
+  margin: 0 auto;
+  background-color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  color: #222;
+  padding: 40px 48px 48px;
+  box-sizing: border-box;
+  display: block;
+}
+
+/* All direct children sit above watermark */
+.dc-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Watermark — shown in preview, matches PDF composite exactly ── */
+.dc-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 35%;              /* reduced — centered and fits within page */
+  height: auto;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  opacity: 0.07;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Hidden during PDF canvas capture */
+.dc-capturing .dc-watermark-preview {
+  display: none !important;
+}
+
+/* ══════════════════════════════════════════════════════
+   HEADER
+   ══════════════════════════════════════════════════════ */
+.dc-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 12px;
+}
+
+.dc-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.dc-company-info {
+  flex: 1;
+  text-align: center;
+}
+
+.dc-company-info h2 {
+  font-size: 21px;
+  font-weight: 800;
+  color: #111;
+  letter-spacing: 0.5px;
+  margin-bottom: 3px;
+}
+
+.dc-company-info h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #c0392b;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.dc-company-info p {
+  font-size: 11.5px;
+  color: #555;
+  line-height: 1.55;
+}
+
+/* ── Dividers ── */
+.dc-divider {
+  border: none;
+  border-top: 2px solid #c0392b;
+  margin: 10px 0;
+}
+
+.dc-divider--thin {
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 10px 0;
+}
+
+/* ══════════════════════════════════════════════════════
+   META ROW — To (left) | Challan details (right)
+   ══════════════════════════════════════════════════════ */
+.dc-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 8px 0 10px;
+  gap: 20px;
+}
+
+.dc-meta-left {
+  width: 55%;
+  line-height: 1.6;
+}
+
+.dc-meta-label {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #c0392b;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  border-bottom: 1px solid #f0c0bc;
+  padding-bottom: 2px;
+  margin-bottom: 5px;
+}
+
+.dc-meta-value {
+  font-size: 12.5px;
+  color: #222;
+}
+
+.dc-meta-value--lg {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111;
+}
+
+.dc-meta-right {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-end;
+}
+
+.dc-meta-field {
+  display: flex;
+  align-items: baseline;
+  width: 100%;
+  justify-content: flex-end;
+}
+
+.dc-field-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #555;
+  white-space: nowrap;
+  padding-right: 10px;
+  text-align: right;
+  min-width: 85px;
+}
+
+.dc-field-value {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #111;
+  min-width: 120px;
+}
+
+.dc-field-blank {
+  display: inline-block;
+  border-bottom: 1px solid #666;
+  min-width: 110px;
+  height: 15px;
+  vertical-align: bottom;
+}
+
+/* ══════════════════════════════════════════════════════
+   ITEMS TABLE
+   ══════════════════════════════════════════════════════ */
+.dc-table-wrap {
+  margin-top: 4px;
+}
+
+.dc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.dc-th--sl          { width: 8%;  }
+.dc-th--particulars { width: 67%; }
+.dc-th--qty         { width: 25%; }
+
+.dc-th {
+  background: #c0392b;
+  color: #fff;
+  padding: 9px 8px;
+  border: 1px solid #a93226;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.dc-data-row { background: #fff; }
+.dc-data-row:nth-child(even) { background: #fafafa; }
+
+.dc-td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  font-size: 12.5px;
+  color: #222;
+  vertical-align: middle;
+}
+
+.dc-td--center { text-align: center; }
+.dc-td--left   { text-align: left; padding-left: 12px; }
+
+.dc-td--empty {
+  text-align: center;
+  color: #aaa;
+  font-style: italic;
+  padding: 16px;
+  border: 1px solid #ddd;
+}
+
+/* ══════════════════════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════════════════════ */
+.dc-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #bbb;
+}
+
+.dc-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 45%;
+}
+
+.dc-footer-col--right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.dc-footer-note {
+  font-size: 12px;
+  color: #444;
+  line-height: 1.5;
+}
+
+.dc-sig-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.dc-footer-col--right .dc-sig-block {
+  align-items: flex-end;
+}
+
+.dc-sig-line-bar {
+  width: 190px;
+  border-top: 1px solid #333;
+}
+
+.dc-sig-label {
+  font-size: 11.5px;
+  color: #444;
+}
+
+/* ── Print ── */
+@media print {
+  body.dc-printing * { visibility: hidden; }
+  body.dc-printing .dc-print-area,
+  body.dc-printing .dc-print-area * { visibility: visible; }
+  body.dc-printing .dc-print-area {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+  }
+  @page { size: A4 portrait; margin: 0; }
+}
+
+.dc-page, .dc-page * {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
